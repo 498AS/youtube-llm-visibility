@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube para visibilidad en LLMs — knowledge base GEO</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Georgia', serif; font-size: 11pt; line-height: 1.6; color: #1a1a1a; background: #fff; max-width: 880px; margin: 0 auto; padding: 40px 30px; }
+    .header { border-bottom: 3px solid #000; padding-bottom: 20px; margin-bottom: 30px; }
+    .header h1 { font-size: 26pt; font-weight: 400; letter-spacing: -0.5px; margin-bottom: 8px; }
+    .header .subtitle { font-size: 11pt; color: #666; font-style: italic; }
+    .header .date { font-size: 9pt; color: #999; margin-top: 10px; }
+    .exec-summary { background: #f7f7f7; padding: 22px 26px; margin-bottom: 30px; border-left: 4px solid #000; }
+    .exec-summary h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px; font-weight: 600; }
+    .exec-summary ol { margin-left: 22px; }
+    .exec-summary li { margin-bottom: 8px; }
+    .exec-summary strong { color: #c00; }
+    .section { margin-bottom: 38px; }
+    .section-header { display: flex; align-items: center; margin-bottom: 18px; border-bottom: 1px solid #ddd; padding-bottom: 8px; }
+    .section-number { background: #000; color: #fff; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 12pt; font-weight: 600; margin-right: 12px; flex-shrink: 0; }
+    .section-title { font-size: 14pt; font-weight: 600; }
+    .section h3 { font-size: 12pt; margin-top: 22px; margin-bottom: 10px; font-weight: 600; }
+    .section h4 { font-size: 11pt; margin-top: 16px; margin-bottom: 8px; font-weight: 600; color: #333; }
+    .section p { margin-bottom: 12px; }
+    .section ul, .section ol { margin: 10px 0 14px 24px; }
+    .section li { margin-bottom: 6px; }
+    .insight-box { background: #fff9e6; border: 1px solid #ffe066; padding: 14px 18px; margin: 14px 0; font-size: 10.5pt; }
+    .insight-box::before { content: "INSIGHT: "; font-weight: 700; color: #996600; }
+    .problem-box { background: #fff5f5; border: 1px solid #ffcccc; padding: 14px 18px; margin: 14px 0; font-size: 10.5pt; }
+    .problem-box::before { content: "EVITAR: "; font-weight: 700; color: #c00; }
+    .solution-box { background: #f5fff5; border: 1px solid #ccffcc; padding: 14px 18px; margin: 14px 0; font-size: 10.5pt; }
+    .solution-box::before { content: "JUGADA: "; font-weight: 700; color: #060; }
+    .data-box { background: #f0f4f8; border: 1px solid #d0d8e0; padding: 14px 18px; margin: 14px 0; font-size: 10.5pt; }
+    .data-box::before { content: "DATO: "; font-weight: 700; color: #1c4587; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 10pt; }
+    th { background: #000; color: #fff; text-align: left; padding: 9px 12px; font-weight: 500; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.5px; }
+    td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; vertical-align: top; }
+    tr:nth-child(even) { background: #fafafa; }
+    pre { background: #f5f5f5; border: 1px solid #e0e0e0; padding: 14px; margin: 14px 0; font-family: 'Consolas', 'Monaco', monospace; font-size: 9.5pt; line-height: 1.5; overflow-x: auto; white-space: pre-wrap; }
+    code { background: #f5f5f5; padding: 1px 5px; border-radius: 3px; font-family: 'Consolas', 'Monaco', monospace; font-size: 0.95em; }
+    pre code { background: transparent; padding: 0; }
+    .final-section { background: #f7f7f7; padding: 20px 25px; margin-top: 30px; border-left: 4px solid #060; }
+    blockquote { border-left: 3px solid #999; padding: 4px 14px; margin: 14px 0; color: #555; font-style: italic; }
+    footer { margin-top: 50px; padding-top: 25px; border-top: 2px solid #000; }
+    .footer-brands { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+    .footer-brand { font-size: 14pt; font-weight: 700; }
+    .footer-brand-url { font-size: 9pt; color: #666; margin-left: 8px; }
+    .footer-info { display: flex; justify-content: space-between; font-size: 8pt; color: #999; gap: 20px; }
+    .footer-info a { color: #666; text-decoration: none; }
+    .footer-note { margin-top: 20px; padding-top: 12px; font-size: 8pt; color: #999; text-align: center; }
+    a { color: #c00; }
+    @media (max-width: 600px) { body { padding: 20px 15px; } .footer-brands, .footer-info { flex-direction: column; gap: 10px; } table { font-size: 9pt; } th, td { padding: 6px 8px; } }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>YouTube para visibilidad en LLMs</h1>
+    <div class="subtitle">Cómo y por qué YouTube se ha convertido en el canal de mayor leverage GEO. Datos, estudios, tácticas y plan de implementación.</div>
+    <div class="date">13 mayo 2026 · Knowledge base · Carlos Ortet · 498A / Zoopa</div>
+  </div>
+
+  <div class="exec-summary">
+    <h2>TL;DR</h2>
+    <ol>
+      <li><strong>YouTube es la fuente de vídeo más citada por LLMs en proporción 200:1</strong> vs cualquier otro canal (TikTok, Vimeo, Twitch, Dailymotion).</li>
+      <li>En 2025, YouTube apareció en el <strong>29,5% de las AI Overviews de Google</strong>; en queries de marca enterprise llegó al 60%.</li>
+      <li><strong>94% de las citas YouTube van a vídeos long-form (5-20 min)</strong>, no a Shorts.</li>
+      <li><strong>Visualizaciones, likes y suscriptores no correlacionan con citaciones</strong> (r ≈ -0,03). El 40,83% de vídeos citados tenían &lt;1.000 visualizaciones.</li>
+      <li><strong>Los LLMs no ven los vídeos: leen las transcripciones, los chapters y la metadata.</strong></li>
+      <li>Solo el 14% de marketers usa tracking AI; el 43% lo declara estrategia core 2026 → ventana de oportunidad alta.</li>
+    </ol>
+  </div>
+
+  <!-- PARTE 1 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">1</div>
+      <div class="section-title">Por qué YouTube domina las citaciones LLM</div>
+    </div>
+
+    <h3>Los datos duros (2025-2026)</h3>
+    <table>
+      <tr><th>Plataforma</th><th>Cuota YouTube en respuestas</th><th>Fuente</th></tr>
+      <tr><td>Google AI Overviews</td><td><strong>29,5%</strong> avg — hasta 60% en queries de marca</td><td>BrightEdge 2025</td></tr>
+      <tr><td>Google AI Overviews (mix social)</td><td>36,6% del mix YouTube</td><td>OtterlyAI 2026</td></tr>
+      <tr><td>Google AI Mode</td><td>19,6%</td><td>OtterlyAI 2026</td></tr>
+      <tr><td>Perplexity</td><td><strong>38,7%</strong> del mix YouTube; 22,7% del mix social</td><td>OtterlyAI 2026</td></tr>
+      <tr><td>ChatGPT</td><td>4,4% YouTube / 9,5% del mix social (Reddit domina al 53,6%)</td><td>OtterlyAI 2026</td></tr>
+      <tr><td>Microsoft Copilot</td><td>0,5% YouTube (LinkedIn lidera 43,8%)</td><td>OtterlyAI 2026</td></tr>
+      <tr><td>Gemini</td><td>0,2% YouTube</td><td>OtterlyAI 2026</td></tr>
+    </table>
+    <div class="insight-box">YouTube es el canal dominante en el ecosistema Google (AI Overviews + AI Mode), competitivo en Perplexity, secundario en ChatGPT/Copilot. No es bala de plata: es la mejor apuesta si tu audiencia consulta principalmente Google y Perplexity.</div>
+
+    <h3>Topic categories donde YouTube arrasa</h3>
+    <ul>
+      <li><strong>Salud:</strong> Google AI Overviews cita YouTube más que cualquier hospital site para queries médicas.</li>
+      <li><strong>Demos, walkthroughs, tutoriales, comparativas.</strong></li>
+      <li><strong>Conferencias, lectures, interviews, case studies.</strong></li>
+      <li><strong>How-to y "what is X / how does X work".</strong></li>
+    </ul>
+
+    <h3>Por qué los LLMs eligen YouTube</h3>
+    <p><strong>No es por el vídeo. Es por la estructura del texto que lo rodea.</strong></p>
+    <ol>
+      <li><strong>Transcripciones automáticas</strong> — texto plano indexable.</li>
+      <li><strong>Metadata estructurada</strong> — título, descripción, tags, timestamps.</li>
+      <li><strong>Chapters con timestamps</strong> — segmentación semántica para citas a momentos específicos.</li>
+      <li><strong>Comentarios</strong> — señal social adicional.</li>
+      <li><strong>Subtítulos multi-idioma</strong> — amplían el corpus desde un solo asset.</li>
+      <li><strong>API pública de Google</strong> — Gemini y AI Overviews acceden vía pipeline directo del propietario.</li>
+    </ol>
+    <blockquote>"Los LLMs no ven tus vídeos. Leen las transcripciones." — Brainlabs Digital 2026</blockquote>
+
+    <h3>La paradoja virality vs citation (OtterlyAI 2026)</h3>
+    <ul>
+      <li>Views vs citas: <strong>r ≈ -0,03</strong> (cero).</li>
+      <li>Likes vs citas: r ≈ -0,02.</li>
+      <li>Subscribers vs citas: r ≈ -0,03.</li>
+      <li><strong>40,83% de vídeos citados tenían &lt;1.000 visualizaciones.</strong></li>
+      <li>36% tenían &lt;15 likes.</li>
+      <li>35% de canales citados tenían &lt;10.000 suscriptores.</li>
+      <li>50% de canales citados tenían menos de 41 vídeos totales.</li>
+    </ul>
+    <div class="data-box">Un canal nuevo con 5 vídeos bien estructurados puede competir en citaciones LLM contra un canal con 1B vistas. Los LLMs valoran <strong>referencia y claridad</strong>, no popularidad.</div>
+  </div>
+
+  <!-- PARTE 2 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">2</div>
+      <div class="section-title">Cómo funciona la indexación (la mecánica)</div>
+    </div>
+
+    <h3>Pipeline de ingestión LLM → YouTube</h3>
+<pre>Vídeo subido a YouTube
+   ↓
+Auto-transcripción (whisper-style)  ←─ override con transcript pulido (recomendado)
+   ↓
+Indexación por Google Search + YouTube API
+   ↓
+Disponible en:
+   - Google Search (resultados orgánicos vídeo)
+   - Google AI Overviews + AI Mode + Gemini (acceso privilegiado)
+   - Crawlers de Perplexity, ChatGPT, Copilot (vía YouTube público + transcripción)
+   ↓
+Cita en respuesta LLM cuando:
+   1. La transcripción contiene la respuesta directa a la query
+   2. Los chapters/timestamps coinciden con la pregunta
+   3. La metadata refuerza la entidad</pre>
+
+    <h3>Qué leen los LLMs (en orden de peso)</h3>
+    <ol>
+      <li>Título (primera señal semántica).</li>
+      <li>Descripción (primeras 150-300 palabras especialmente).</li>
+      <li>Chapters/timestamps — 78% de vídeos con timestamps son citados repetidamente, en 2-5 chapters distintos.</li>
+      <li>Transcripción completa (corpus principal).</li>
+      <li>Tags y categoría.</li>
+      <li>Comentarios destacados.</li>
+      <li>Closed captions multi-idioma.</li>
+    </ol>
+    <p><strong>Lo que NO leen:</strong> thumbnails, edición visual, música, gráficos en pantalla (salvo si están textualmente en transcripción/captions).</p>
+
+    <h3>Citas con timestamp: el unlock del ecosistema Google</h3>
+    <ul>
+      <li><strong>73%</strong> de citas con timestamp aparecen en Google AI Overviews.</li>
+      <li>27% en Google AI Mode.</li>
+      <li><strong>0%</strong> en ChatGPT, Copilot, Gemini, Perplexity.</li>
+    </ul>
+    <div class="solution-box">Si tu audiencia objetivo está en Google AI Overviews, chapters bien marcados duplican o triplican la superficie de cita por vídeo.</div>
+  </div>
+
+  <!-- PARTE 3 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">3</div>
+      <div class="section-title">Tácticas accionables</div>
+    </div>
+
+    <h3>Estructura de vídeo que maximiza citas</h3>
+    <table>
+      <tr><th>Elemento</th><th>Recomendación validada</th></tr>
+      <tr><td>Duración</td><td>5-20 min (cluster mayor: 10-20 min con 32,1%; 5-10 min con 26,1%)</td></tr>
+      <tr><td>Formato</td><td>Long-form reference (tutorial, walkthrough, explainer, lecture, case study)</td></tr>
+      <tr><td>Estructura</td><td>3-7 chapters claramente marcados, ≥10s/chapter, primer chapter en 00:00</td></tr>
+      <tr><td>Frase apertura</td><td>Primeros 30s = respuesta directa a la query objetivo, snippet-friendly</td></tr>
+      <tr><td>Idioma hablado</td><td>EN para máxima cobertura LLM; ES si la audiencia es local</td></tr>
+      <tr><td>Subtítulos</td><td>EN + ES + idiomas relevantes</td></tr>
+    </table>
+
+    <h3>Optimización de transcripción</h3>
+    <p><strong>No te conformes con auto-transcripción.</strong> Sube transcripción pulida manualmente:</p>
+    <ol>
+      <li>Corrige nombres de marca, productos, conceptos técnicos.</li>
+      <li>Inserta puntuación natural.</li>
+      <li>Mantén lenguaje conversacional (mejor para query-matching).</li>
+      <li>Repite la entidad/marca de forma natural 3-5 veces.</li>
+      <li>Reformula la pregunta target dentro de la respuesta ("La razón por la que [query] sucede es…").</li>
+    </ol>
+
+    <h3>Metadata: la palanca infravalorada</h3>
+
+    <h4>Título</h4>
+    <p>Estructura ganadora: <code>[Query exacta o reformulación cercana] | [Diferenciador o contexto]</code></p>
+    <p>Ejemplos: <code>"How does GEOradar measure brand visibility in LLMs? | 2026 walkthrough"</code> · <code>"Cómo aparece tu marca en ChatGPT (y cómo medirlo) | GEOradar demo"</code></p>
+
+    <h4>Descripción</h4>
+    <ul>
+      <li><strong>Primeras 40-60 palabras = respuesta directa al título.</strong></li>
+      <li>150-400 palabras de descripción real (no solo timestamps + links).</li>
+      <li>3-5 entidades clave (marca, producto, conceptos asociados).</li>
+      <li>Hashtags al final (3-5 max).</li>
+    </ul>
+
+    <h4>Chapters</h4>
+    <ul>
+      <li>Mínimo 3, idealmente 5-8.</li>
+      <li><strong>Primer chapter siempre en 00:00.</strong></li>
+      <li>Cada chapter ≥10 segundos.</li>
+      <li><strong>Nombre del chapter = pregunta o concepto clave</strong>, no "Intro" o "Parte 2".</li>
+    </ul>
+
+    <h4>Tags</h4>
+    <p>5-15 tags. Mezcla de short-tail (<code>GEO</code>, <code>AI search</code>) y long-tail (<code>how to track brand mentions in ChatGPT</code>).</p>
+
+    <h3>La frecuencia importa menos que la consistencia</h3>
+    <ul>
+      <li>50% de canales citados tienen &lt;41 vídeos totales. <strong>No necesitas un canal masivo.</strong></li>
+      <li>5-10 vídeos bien estructurados sobre tu nicho pueden generar citas LLM consistentes.</li>
+      <li>Evita ráfagas: 1-2 vídeos/mes durante 12 meses &gt; 24 vídeos en 1 mes y silencio.</li>
+    </ul>
+  </div>
+
+  <!-- PARTE 4 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">4</div>
+      <div class="section-title">Casos de éxito documentados</div>
+    </div>
+
+    <h3>Salud: YouTube > webs hospitalarias</h3>
+    <p>Estudio Search Engine Land + SEJ 2026. Google AI Overviews citan YouTube más que Mayo Clinic, Cleveland Clinic o NHS para queries médicas. <strong>La autoridad institucional no protege si el formato es texto-en-web vs vídeo-en-YouTube.</strong></p>
+
+    <h3>SaaS: 6× crecimiento en trials atribuidos a IA en 7 semanas</h3>
+    <p>Caso Discovered (Discovered Labs 2026). 575 → 3.500+ trials atribuidos a recomendaciones de ChatGPT, Claude y Perplexity en 7 semanas. Mix de optimización on-site + clustering + assets vídeo de referencia.</p>
+
+    <h3>TRM: 8.337% crecimiento en referrals desde ChatGPT en 90 días</h3>
+    <p>The RankMasters 2026. Detalle público limitado (caso comercial).</p>
+
+    <h3>SaaS B2B: 20+ free trials/mes desde citas ChatGPT</h3>
+    <p>SaaS anónimo via Virayo 2026. Doubling-down en clustering de contenido + tipos correctos + internal linking.</p>
+
+    <div class="data-box">Estudio agregado (Stackmatix 2026): las marcas son citadas <strong>6,5× más por terceros</strong> (YouTube, Reddit, Quora, Wikipedia) que por su propio dominio.</div>
+  </div>
+
+  <!-- PARTE 5 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">5</div>
+      <div class="section-title">Plan de implementación para Zoopa / 498A / Carlos Ortet</div>
+    </div>
+
+    <h3>Decisión de canal</h3>
+    <table>
+      <tr><th>Opción</th><th>Pros</th><th>Contras</th><th>Recomendación</th></tr>
+      <tr><td>Canal personal Carlos Ortet</td><td>Voz humana, GEO authority signal</td><td>No escala más allá de Carlos</td><td><strong>Núcleo (semana 1)</strong></td></tr>
+      <tr><td>Canal Zoopa Smart Studio</td><td>Brand authority, scaling</td><td>Reddit-style hostility no aplica a YouTube</td><td>Sí, fase 2</td></tr>
+      <tr><td>Canal GEOradar (producto)</td><td>Tutorial-first, demo-rich</td><td>Audiencia más nicho</td><td>Sí, fase 2</td></tr>
+    </table>
+    <div class="solution-box">Empezar por canal personal Carlos Ortet (rápido, low-friction). Semana 4 lanzar canal GEOradar para demos producto. Canal Zoopa más adelante si la oferta GEO-Reddit/Quora se materializa.</div>
+
+    <h3>Plan de contenido — primeros 12 vídeos (3 meses)</h3>
+    <table>
+      <tr><th>Bloque</th><th># vídeos</th><th>Duración</th><th>Topic ejemplo</th></tr>
+      <tr><td>Explainer ("What is X")</td><td>4</td><td>8-12 min</td><td>"What is GEO and why your brand needs it"</td></tr>
+      <tr><td>Walkthrough/Demo</td><td>4</td><td>10-20 min</td><td>"How to audit your brand in ChatGPT in 30 minutes"</td></tr>
+      <tr><td>Comparison</td><td>2</td><td>8-15 min</td><td>"GEOradar vs Profound vs Peec: tested"</td></tr>
+      <tr><td>Case study / lecture</td><td>2</td><td>15-25 min</td><td>"How [Client] grew AI citations 10× in 90 days"</td></tr>
+    </table>
+    <p><strong>Idioma:</strong> EN para 9 de 12 (audiencia técnica internacional). ES para 3 estratégicos (mercado local).</p>
+
+    <h3>Cadencia operativa</h3>
+    <ul>
+      <li>1-2 vídeos/mes mínimos durante 12 meses (consistencia &gt; volumen).</li>
+      <li>Producción ágil: estilo "talking head" + screen recording. No production value alto.</li>
+      <li>Tiempo estimado por vídeo: 3-5h (script + grabación + edición ligera + transcripción pulida + upload optimizado).</li>
+    </ul>
+
+    <h3>Reglas de oro YouTube-GEO</h3>
+    <ol>
+      <li>Cada vídeo responde a 1 query objetivo clara.</li>
+      <li>Primeros 30 segundos = respuesta directa.</li>
+      <li>Nunca uses auto-transcripción sin revisar.</li>
+      <li>Chapters obligatorios (sin chapters, pierdes el ecosistema Google).</li>
+      <li>Long-form (&gt;5 min). Shorts solo como teasers de tráfico.</li>
+      <li>Menciona la entidad/marca 3-5 veces de forma natural.</li>
+      <li>Una imagen/diagrama clave que se mencione verbalmente.</li>
+      <li>Descripción de 200+ palabras con respuesta directa, entidades y links útiles.</li>
+    </ol>
+  </div>
+
+  <!-- PARTE 6 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">6</div>
+      <div class="section-title">Anti-patrones (qué NO hacer)</div>
+    </div>
+    <div class="problem-box">
+    Vlogs y company updates sin "espina informativa" → cero citas. Thought leadership genérico sin respuestas directas. Vídeos "tips" superficiales sin explicación profunda. Producción audiovisual elaborada sin contenido denso. Shorts como estrategia GEO. Solo auto-transcripción sin pulir. Sin chapters. Títulos clickbait que no coinciden con la query objetivo. Comentarios deshabilitados. Subir vídeos en ráfagas y luego silencio.
+    </div>
+  </div>
+
+  <!-- PARTE 7 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">7</div>
+      <div class="section-title">Integración con content-factory</div>
+    </div>
+
+    <h3>YouTube como output channel</h3>
+<pre>youtube_script_ready.md          → Script completo del vídeo (8-12 min target)
+youtube_transcript_ready.txt     → Transcripción pulida para upload (post-grabación)
+youtube_metadata_ready.txt       → Título, descripción, chapters, tags, categoría
+youtube_thumbnail_brief.md       → Brief visual para diseñador</pre>
+
+    <h3>Flujo desde source.md a YouTube publicado</h3>
+    <ol>
+      <li>Content-factory genera script + metadata desde source.md.</li>
+      <li>Carlos/equipo graba (3-5h totales).</li>
+      <li>Edición ligera (Descript / DaVinci / CapCut).</li>
+      <li>Upload con metadata pre-generada.</li>
+      <li>Sustituir auto-transcripción por la transcripción pulida.</li>
+      <li>Añadir chapters según script.</li>
+      <li>Publicar.</li>
+      <li>Output adicional: <code>youtube_promo_ready.txt</code> para distribuir el vídeo en LinkedIn, Substack, X, Reddit.</li>
+    </ol>
+
+    <h3>Repurposing cross-channel desde un vídeo</h3>
+    <p>Cada vídeo YouTube genera (vía content-factory):</p>
+    <ul>
+      <li>1 post LinkedIn (con embed o screenshot + insight).</li>
+      <li>1 issue Substack (transcripción condensada + análisis).</li>
+      <li>1 thread X.</li>
+      <li>2-3 respuestas Quora derivadas.</li>
+      <li>1 post Medium (cross-post).</li>
+      <li>N comentarios Reddit en hilos relevantes (sin spam, solo si aporta).</li>
+    </ul>
+    <div class="solution-box">Un vídeo YouTube alimenta el stack completo de canales. Es el asset de mayor leverage en GEO.</div>
+  </div>
+
+  <!-- PARTE 8 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">8</div>
+      <div class="section-title">KPIs y medición</div>
+    </div>
+
+    <h3>Métricas operativas (mensual)</h3>
+    <p>Vídeos publicados, vistas, watch time, retention curve, CTR thumbnail, comments, likes, suscriptores.</p>
+
+    <h3>Métricas GEO (las que importan, vía GEOradar)</h3>
+    <ul>
+      <li><strong>Citation lift de YouTube en respuestas LLM</strong> (ChatGPT, Perplexity, Google AI Overviews, Gemini) para queries target.</li>
+      <li>Brand mentions asociadas a vídeos del canal en respuestas LLM.</li>
+      <li>Share of voice en queries del nicho GEO.</li>
+      <li>Vídeos específicos citados y con qué frecuencia.</li>
+    </ul>
+
+    <h3>KPIs a 12 meses (objetivos realistas)</h3>
+    <table>
+      <tr><th>KPI</th><th>Pesimista</th><th>Realista</th><th>Optimista</th></tr>
+      <tr><td>Vídeos publicados</td><td>12</td><td>24</td><td>36</td></tr>
+      <tr><td>Vistas totales canal</td><td>5K</td><td>50K</td><td>500K</td></tr>
+      <tr><td>Vídeos con cita LLM ≥1 plataforma</td><td>2-3</td><td>6-10</td><td>15-20</td></tr>
+      <tr><td>Citation lift en GEOradar</td><td>flat</td><td>+30%</td><td>+150%</td></tr>
+      <tr><td>Suscriptores</td><td>100</td><td>1.000</td><td>10.000</td></tr>
+      <tr><td>Leads atribuibles</td><td>0-2</td><td>10-30</td><td>100+</td></tr>
+    </table>
+  </div>
+
+  <!-- PARTE 9 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">9</div>
+      <div class="section-title">Otros canales relacionados a no descuidar</div>
+    </div>
+    <p>YouTube no funciona aislado. El stack GEO óptimo lo combina con:</p>
+    <table>
+      <tr><th>Canal</th><th>Peso GEO relativo</th><th>Por qué</th></tr>
+      <tr><td>Reddit</td><td>Alto (especialmente ChatGPT/Perplexity)</td><td>Ver plan dedicado</td></tr>
+      <tr><td>Wikipedia</td><td>Máximo</td><td>Establece entidad como "verdad" para LLMs</td></tr>
+      <tr><td>Hacker News</td><td>Alto en queries técnicas</td><td>Pesa más que LinkedIn para AI/dev</td></tr>
+      <tr><td>Quora</td><td>Medio-alto, long-tail</td><td>Ver plan dedicado</td></tr>
+      <tr><td>Stack Exchange</td><td>Alto en queries técnicas</td><td>Corpus clásico de training</td></tr>
+      <tr><td>LinkedIn (artículos largos)</td><td>Medio</td><td>Lidera en Copilot, secundario en otros</td></tr>
+      <tr><td>Medium / Substack cross-publicado</td><td>Medio</td><td>Authority de dominio + LLM ingestion</td></tr>
+      <tr><td>Podcast appearances con transcripción</td><td>Alto</td><td>Idéntica mecánica a YouTube</td></tr>
+    </table>
+  </div>
+
+  <!-- PARTE 10 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">10</div>
+      <div class="section-title">Ventana de oportunidad</div>
+    </div>
+    <div class="insight-box">Solo el 14% de marketers usa tracking de citaciones AI, pero el 43% lo declara estrategia core 2026. Quien empieza ahora con YouTube-GEO puede acumular 18-24 meses de ventaja en autoridad acumulada. El compounding effect (vídeos viejos siguen siendo citados años después) multiplica el ROI temprano.</div>
+    <p><strong>Riesgo si no actúas:</strong> los competidores que sí ejecuten capturarán las queries de tu nicho de forma cuasi-permanente en los modelos.</p>
+  </div>
+
+  <!-- ANEXO -->
+  <div class="final-section">
+    <div class="section-header" style="border-bottom: none; padding-bottom: 0;">
+      <div class="section-title">Anexo: comparativa rápida YouTube vs Reddit vs Quora para GEO</div>
+    </div>
+    <table style="margin-top: 14px;">
+      <tr><th>Dimensión</th><th>YouTube</th><th>Reddit</th><th>Quora</th></tr>
+      <tr><td>Vida útil de pieza</td><td>5-10 años</td><td>Días-semanas</td><td>5-10 años</td></tr>
+      <tr><td>Esfuerzo por pieza</td><td>Alto (3-5h)</td><td>Bajo (15 min)</td><td>Medio (30-60 min)</td></tr>
+      <tr><td>Peso GEO Google AI</td><td><strong>Máximo</strong></td><td>Medio</td><td>Alto</td></tr>
+      <tr><td>Peso GEO ChatGPT</td><td>Bajo</td><td><strong>Máximo</strong></td><td>Medio</td></tr>
+      <tr><td>Peso GEO Perplexity</td><td>Alto</td><td><strong>Máximo</strong></td><td>Medio</td></tr>
+      <tr><td>Riesgo ban/penalización</td><td>Bajo</td><td><strong>Alto</strong></td><td>Medio</td></tr>
+      <tr><td>Escalable cross-canal</td><td><strong>Sí (asset reutilizable)</strong></td><td>No</td><td>Parcial</td></tr>
+      <tr><td>Engagement comunidad</td><td>Bajo</td><td><strong>Alto</strong></td><td>Bajo</td></tr>
+    </table>
+    <p style="margin-top: 14px;"><strong>Conclusión:</strong> YouTube es el canal más estratégico para GEO general por vida útil + reutilización + bajo riesgo. Reddit es más rápido y barato pero más arriesgado. Quora es complementario long-tail sin solapamiento real.</p>
+  </div>
+
+  <div class="section" style="margin-top: 40px;">
+    <h3>Fuentes</h3>
+    <h4>Estudios y datos primarios</h4>
+    <ul style="font-size: 9.5pt;">
+      <li><a href="https://otterly.ai/blog/the-youtube-citation-study-2026/">OtterlyAI — YouTube AI Citation Study 2026</a> (estudio principal, +100M citas)</li>
+      <li><a href="https://www.brainlabsdigital.com/youtube-is-taking-over-ai-search-results/">Brainlabs Digital — BrightEdge data (29,5% AI Overviews)</a></li>
+      <li><a href="https://pikaseo.com/articles/youtube-overtakes-reddit-ai-citations">PikaSEO — YouTube overtakes Reddit (2026)</a></li>
+      <li><a href="https://www.superlines.io/articles/youtube-vs-reddit-ai-citations/">Superlines — YouTube vs Reddit AI citations</a></li>
+      <li><a href="https://www.webfx.com/blog/ai/youtube-ai-citations/">WebFX — Why AI Search Engines Cite YouTube</a></li>
+    </ul>
+    <h4>Cobertura industria</h4>
+    <ul style="font-size: 9.5pt;">
+      <li><a href="https://searchengineland.com/youtube-seo-ai-overviews-467253">Search Engine Land — YouTube no longer optional in age of AI Overviews</a></li>
+      <li><a href="https://searchengineland.com/ai-search-engines-cite-reddit-youtube-and-linkedin-most-study-473138">Search Engine Land — AI search engines cite Reddit, YouTube, LinkedIn most</a></li>
+      <li><a href="https://www.searchenginejournal.com/google-health-ai-overviews-cite-youtube-more-than-any-hospital-site/565110/">SEJ — Google Health AI Overviews cite YouTube > hospitals</a></li>
+      <li><a href="https://www.fastcompany.com/91481019/where-does-googles-ai-get-its-health-advice-a-study-points-to-youtube">Fast Company — Google AI gets health advice from YouTube</a></li>
+      <li><a href="https://www.exchange4media.com/digital-news/youtube-is-now-ais-go-to-source-forcing-brands-to-rethink-visibility-152380.html">Exchange4media — YouTube is now AI's go-to source</a></li>
+    </ul>
+    <h4>Guías tácticas</h4>
+    <ul style="font-size: 9.5pt;">
+      <li><a href="https://writesonic.com/blog/youtube-videos-for-aeo">Writesonic — Do YouTube Videos Help Brands Appear in AI Answers</a></li>
+      <li><a href="https://jctgrowth.com/youtube-seo-and-ai-strategy/">JCT Growth — YouTube Best Practices for SEO and LLM Success 2026</a></li>
+      <li><a href="https://vidiq.com/blog/post/youtube-ai-search-visibility/">vidIQ — How brands earn AI Overview citations from YouTube</a></li>
+      <li><a href="https://www.amicited.com/blog/youtube-optimization-ai-video-transcripts-citations/">Am I Cited — YouTube optimization for AI</a></li>
+      <li><a href="https://sixsearch.co.uk/resources/blog/youtube-dominates-ai-search-results/">Six Digital — YouTube dominates AI search results 2026</a></li>
+      <li><a href="https://www.veed.io/learn/otterly-ai-citation-research-2026">VEED — OtterlyAI Study: 94% YouTube AI citations long-form</a></li>
+    </ul>
+    <h4>Casos de éxito GEO</h4>
+    <ul style="font-size: 9.5pt;">
+      <li><a href="https://blog.hubspot.com/marketing/answer-engine-optimization-case-studies">HubSpot — AEO case studies 2026</a></li>
+      <li><a href="https://virayo.com/blog/generative-engine-optimization-strategies">Virayo — 10 GEO Strategies with Case Studies</a></li>
+      <li><a href="https://www.therankmasters.com/insights/ai-visibility/generative-engine-optimization-geo-case-study-trm-chatgpt">TRM — GEO Case Study 8.337% growth</a></li>
+      <li><a href="https://gofishdigital.com/blog/generative-engine-optimization-geo-case-study-driving-leads/">Go Fish Digital — GEO Case Study 3X leads</a></li>
+      <li><a href="https://concurate.com/generative-engine-optimization-case-study/">Concurate — B2B Financing AI Lift</a></li>
+    </ul>
+    <h4>Tools y benchmarks</h4>
+    <ul style="font-size: 9.5pt;">
+      <li><a href="https://writesonic.com/blog/peec-ai-vs-profound">Writesonic — PEEC AI vs Profound</a></li>
+      <li><a href="https://www.stackmatix.com/blog/aeo-tools-software">Stackmatix — Best AEO Tools 2026</a></li>
+      <li><a href="https://www.yotpo.com/blog/llm-monitoring-tools-brand-visibility/">Yotpo — 15 Best LLM Monitoring Tools 2026</a></li>
+      <li><a href="https://experienceleague.adobe.com/en/docs/llm-optimizer/using/essentials/best-practices">Adobe LLM Optimizer best practices</a></li>
+    </ul>
+    <h4>Guías generales SEO/AEO</h4>
+    <ul style="font-size: 9.5pt;">
+      <li><a href="https://www.semrush.com/blog/ai-search-optimization/">Semrush — How to Optimize for AI Search Results 2026</a></li>
+      <li><a href="https://blog.hubspot.com/marketing/ai-seo">HubSpot — AI SEO workflow</a></li>
+      <li><a href="https://searchengineland.com/llm-optimization-tracking-visibility-ai-discovery-463860">Search Engine Land — LLM optimization 2026</a></li>
+    </ul>
+  </div>
+
+  <footer>
+    <div class="footer-brands">
+      <div><span class="footer-brand">ZOOPA</span><span class="footer-brand-url">zoopa.es</span></div>
+      <div><span class="footer-brand">498A</span><span class="footer-brand-url">498as.com</span></div>
+    </div>
+    <div class="footer-info">
+      <div><strong>ZOOPA</strong> — Innovation & Creative Technology<br><a href="https://zoopa.es">zoopa.es</a> · carlos.ortet@zoopa.es</div>
+      <div style="text-align: right;"><strong>498A Innovation Lab</strong> — AI R&D Division<br><a href="https://498as.com">498as.com</a> · <a href="https://georadar.app">georadar.app</a></div>
+    </div>
+    <div class="footer-note">Knowledge base generada el 13 mayo 2026 · Carlos Ortet · 498A / Zoopa · Categoría: GEO knowledge</div>
+  </footer>
+
+</body>
+</html>
